@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="Analizador técnico educativo de mercado Forex">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Trading AI Analyzer</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--line:#26364d;--muted:#9aabc1;--text:#edf4ff;--green:#35c98a;--red:#ff6577;--amber:#f5bd58;--blue:#73a9ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 18px 16px;background:linear-gradient(135deg,#172944,#101827);border-bottom:1px solid var(--line)}
+h1{font-size:21px;margin:0 0 5px}header p{margin:0;color:var(--muted);font-size:13px}
+main{max-width:760px;margin:auto;padding:16px;display:grid;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+label{display:block;color:var(--muted);font-size:12px;margin:0 0 6px}
+select,input,button{font:inherit;border-radius:10px;border:1px solid var(--line);background:#0d1726;color:var(--text);padding:11px;width:100%}
+button{background:#2457a6;border:0;font-weight:650;cursor:pointer}
+button.secondary{background:#26364d}button:disabled{opacity:.5}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.metricgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.metric{background:#0d1726;border:1px solid var(--line);padding:11px;border-radius:11px}
+.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{font-size:17px}
+.signal{text-align:center;padding:18px;border-radius:12px;background:#0d1726;border:1px solid var(--line)}
+.signal strong{display:block;font-size:26px;letter-spacing:.5px}.signal small{color:var(--muted)}
+.good{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--amber)}
+.note{color:var(--muted);font-size:12px;line-height:1.5}
+ul{padding-left:18px;margin:8px 0}li{margin:5px 0}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 20px 28px}
+@media(min-width:600px){.metricgrid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Trading AI Analyzer</h1>
+  <p>Prototipo 0.1 · Analizador técnico Forex · Modo educativo</p>
+</header>
+<main>
+  <section class="card">
+    <div class="row"><strong>Configuración del análisis</strong><span class="note">Sin conexión a Pocket Option</span></div>
+    <div class="controls" style="margin-top:12px">
+      <div><label for="pair">Par de divisas</label><select id="pair"><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>USD/CHF</option><option>AUD/USD</option><option>USD/CAD</option><option>NZD/USD</option></select></div>
+      <div><label for="tf">Temporalidad base</label><select id="tf"><option value="30">30 segundos</option><option value="60">1 minuto</option></select></div>
+    </div>
+    <p class="note" style="margin-bottom:0">Esta primera versión usa una serie de datos de demostración. Todavía no recibe cotizaciones en vivo ni consulta Grok.</p>
+  </section>
+  <section class="card">
+    <div class="row"><strong>Resultado del análisis</strong><span id="mode" class="note">Datos simulados</span></div>
+    <div class="signal" style="margin-top:12px">
+      <small>SEÑAL DEL PROTOTIPO</small>
+      <strong id="signal">ESPERANDO</strong>
+      <small id="confidence">Ejecuta el análisis para ver el resultado</small>
+    </div>
+    <div class="metricgrid" style="margin-top:12px">
+      <div class="metric"><small>EMA 9</small><strong id="ema9">—</strong></div>
+      <div class="metric"><small>EMA 21</small><strong id="ema21">—</strong></div>
+      <div class="metric"><small>RSI 14</small><strong id="rsi">—</strong></div>
+      <div class="metric"><small>MACD</small><strong id="macd">—</strong></div>
+    </div>
+    <button id="analyze" style="margin-top:13px">Analizar datos de demostración</button>
+  </section>
+  <section class="card">
+    <strong>Confluencias detectadas</strong>
+    <ul id="reasons"><li class="note">Aún no se ha realizado ningún análisis.</li></ul>
+    <p class="note">La puntuación representa coincidencia técnica dentro del prototipo, no una probabilidad de ganar ni una garantía de éxito.</p>
+  </section>
+  <section class="card">
+    <strong>Próximas etapas</strong>
+    <ol class="note">
+      <li>Conectar una fuente fiable de cotizaciones Forex en tiempo real.</li>
+      <li>Validar cálculos e indicadores con datos históricos.</li>
+      <li>Medir resultados fuera de muestra y descontar el payout.</li>
+      <li>Evaluar la integración de Grok mediante API, con sus costes y límites.</li>
+      <li>Solo después, estudiar cualquier integración permitida con Pocket Option.</li>
+    </ol>
+  </section>
+</main>
+<footer>Prototipo local · No ejecuta operaciones · No constituye asesoramiento financiero</footer>
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
