@@ -1,4 +1,3 @@
-
 const API_URL = "https://trading-ai-api.tradingexpress.workers.dev";
 
 function ema(values, period) {
