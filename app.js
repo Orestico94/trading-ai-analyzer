@@ -1,5 +1,5 @@
 
-const API_URL = "https://trading-ai-api.tradingexpress.workers.dev";
+const API_URL = "https://trading-ai-apicloudflareaad.tradingexpress.workers.dev";
 
 function ema(values, period) {
   const k = 2 / (period + 1);
